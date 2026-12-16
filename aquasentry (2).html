@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AquaSentry AI</title>
+<meta name="claude:search" content="AquaSentry AI is a water monitoring web app. Upload a CSV of flow readings per zone, run a robust statistical anomaly check against hourly baselines, and review explainable alerts with human feedback. Styled as a dark navy and cyan AI dashboard, similar to a smart-water SaaS console.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#050d1f;--bg2:#0a1a38;--card:rgba(24,58,108,.34);--line:rgba(80,220,255,.2);--tx:#e6f4ff;--mu:#93b3cf;--cy:#2fe6ff;--te:#16c3a6;--wa:#ffb347;--rd:#ff6b7a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#0f3a6b 0,transparent 60%),var(--bg);color:var(--tx);font:15px/1.6 Manrope,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:1.5rem}h3{font-size:1.05rem}
+a{color:var(--cy)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;align-items:center;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:rgba(5,13,31,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto}
+nav b{font-family:Sora;margin-right:10px;white-space:nowrap;color:var(--cy)}
+nav a{white-space:nowrap;padding:6px 11px;border-radius:99px;text-decoration:none;color:var(--mu);font-size:14px}
+nav a.on,nav a:hover{background:rgba(47,230,255,.14);color:var(--tx)}
+main{max-width:1150px;margin:auto;padding:22px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(10px);box-shadow:0 0 30px rgba(47,230,255,.05)}
+.g{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi b{display:block;font:700 1.7rem Sora;color:var(--cy)}.kpi span{color:var(--mu);font-size:13px}
+.btn{font:600 14px Manrope;border:0;border-radius:10px;padding:10px 18px;color:#03121f;background:linear-gradient(135deg,var(--cy),var(--te));cursor:pointer;margin:4px 6px 4px 0;text-decoration:none;display:inline-block}
+.btn.s{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.ok{background:rgba(22,195,166,.18);color:var(--te)}.un{background:rgba(255,107,122,.18);color:var(--rd)}.nd{background:rgba(255,179,71,.18);color:var(--wa)}
+.sim{border:1px dashed var(--wa);color:var(--wa);padding:8px 12px;border-radius:10px;margin-bottom:14px;font-size:13px}
+.note{color:var(--mu);font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mu)}
+select,input,textarea{background:#07162e;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;max-width:100%}
+textarea{width:100%;min-height:110px;font:12px monospace}
+.bar{height:8px;border-radius:9px;background:#0b2447;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--te),var(--cy),var(--rd));}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;padding:20px 0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.drop{animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 0 28px rgba(47,230,255,.55));width:min(260px,70%);display:block;margin:auto}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.pipe{height:26px;border-radius:13px;border:1px solid var(--line);background:repeating-linear-gradient(90deg,rgba(47,230,255,.5) 0 18px,rgba(47,230,255,.08) 18px 40px);background-size:80px 100%;animation:fw 1.6s linear infinite}
+@keyframes fw{to{background-position:80px 0}}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.node{flex:1 1 150px;text-align:center;padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--tx);font:600 14px Manrope}
+.node.on,.node:hover{border-color:var(--cy);box-shadow:0 0 20px rgba(47,230,255,.35)}
+.link{width:2px;height:22px;margin:auto;background:repeating-linear-gradient(var(--cy) 0 6px,transparent 6px 12px);animation:dn .8s linear infinite}
+@keyframes dn{to{background-position:0 12px}}
+.col{display:flex;flex-direction:column}
+@media(prefers-reduced-motion:reduce){.drop,.pipe,.link{animation:none}}
+svg text{fill:#93b3cf;font-size:10px}
+@media print{nav,.btn{display:none}body{background:#fff;color:#000}.card{border-color:#999;background:#fff}}
+</style></head><body>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const PAGES=[["home","Home"],["dashboard","Dashboard"],["monitoring","Monitoring"],["upload","Upload data"],["detection","AI detection"],["architecture","Architecture"],["pipeline","Pipeline"],["alerts","Alerts"],["analytics","Analytics"],["reports","Reports"],["about","About"]];
+let S={ds:null,rows:[],res:[],alerts:[],fb:[],runs:[],reports:[]};
+try{const x=localStorage.getItem("aqs1");if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem("aqs1",JSON.stringify(S))}catch(e){}};
+const med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const f1=n=>(+n).toLocaleString(undefined,{maximumFractionDigits:1});
+const ts=t=>new Date(t).toISOString().slice(0,16).replace("T"," ");
+const zones=()=>{const z=[...new Set(S.rows.map(r=>r.zone))].sort();return z.length?z:["Zone A","Zone B","Zone C","Zone D"]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SAMPLE_NOTE=()=>S.ds&&S.ds.sim?'<div class="sim">Simulated sample data. These readings were generated in your browser for demonstration. They are not from physical sensors.</div>':"";
+const EMPTY='<div class="card"><h3>No data yet</h3><p class="note">Load readings first, then run detection.</p><a class="btn" href="#upload">Go to Upload data</a></div>';
+
+/* ---------- CSV ---------- */
+function splitLine(l){const o=[];let c="",q=false;for(const ch of l){if(ch=='"')q=!q;else if(ch==","&&!q){o.push(c);c=""}else c+=ch}o.push(c);return o.map(x=>x.trim())}
+function parseCSV(text){
+  const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(l=>l.trim());const err=[];
+  if(!lines.length)return{rows:[],err:["The file is empty."]};
+  const h=splitLine(lines[0]).map(x=>x.toLowerCase());const need=["timestamp","zone","flow_rate","consumption"];
+  const miss=need.filter(n=>!h.includes(n));
+  if(miss.length)return{rows:[],err:["Missing required column(s): "+miss.join(", ")+". Expected header: timestamp,zone,flow_rate,consumption"]};
+  const ix=need.map(n=>h.indexOf(n));const rows=[];let bad=0;
+  lines.slice(1).forEach((l,i)=>{
+    const c=splitLine(l),[a,z,f,k]=ix.map(j=>c[j]);const n=i+2;let m=null;
+    const t=Date.parse(a),fv=f===""?NaN:Number(f),kv=k===""?NaN:Number(k);
+    if(!a||isNaN(t))m="invalid or missing timestamp";else if(!z)m="missing zone";
+    else if(isNaN(fv)||fv<0)m="flow_rate must be a number ≥ 0";else if(isNaN(kv)||kv<0)m="consumption must be a number ≥ 0";
+    if(m){bad++;if(err.length<15)err.push("Row "+n+": "+m)}
+    else{const zz=/^[a-z]$/i.test(z)?"Zone "+z.toUpperCase():z;rows.push({t,zone:zz,flow:fv,cons:kv,h:new Date(t).getHours()})}
+  });
+  if(bad>15)err.push("…and "+(bad-15)+" more rows rejected.");
+  if(bad)err.unshift(bad+" row(s) rejected and skipped.");
+  return{rows,err}
+}
+function sampleRows(){
+  let s=42;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const out=[["timestamp","zone","flow_rate","consumption"]];
+  const start=Date.UTC(2026,10,1);
+  ["Zone A","Zone B","Zone C","Zone D"].forEach((z,zi)=>{for(let d=0;d<14;d++)for(let h=0;h<24;h++){
+    const day=h>=6&&h<=22?1:0.15;const pk=(h>=6&&h<=9)||(h>=18&&h<=21)?1.6:1;
+    let f=(12+zi*4)*day*pk+rnd()*2;
+    if(z=="Zone B"&&d==10&&h>=1&&h<=6)f=9+rnd();
+    if(z=="Zone D"&&d==12&&h==14)f=95+rnd()*4;
+    out.push([new Date(start+d*864e5+h*36e5).toISOString().slice(0,19),z,f.toFixed(2),(f*60).toFixed(1)].join(","))}});
+  return out.join("\n")
+}
+function load(text,name,sim){
+  const p=parseCSV(text);window._err=p.err;
+  if(!p.rows.length){go("upload");return}
+  S.rows=p.rows;S.ds={name,sim:!!sim,at:Date.now(),n:p.rows.length,skipped:p.err.length?p.err[0]:""};S.res=[];S.alerts=[];S.fb=[];save();go("upload")
+}
+function onFile(e){const f=e.target.files[0];if(!f)return;
+  if(!/\.csv$/i.test(f.name)&&f.type!="text/csv"){window._err=["Please choose a .csv file."];go("upload");return}
+  const r=new FileReader();r.onload=()=>load(r.result,f.name,false);r.onerror=()=>{window._err=["The file could not be read."];go("upload")};r.readAsText(f)}
+function loadPaste(){load($("#paste").value,"Pasted CSV",false)}
+function removeData(){if(confirm&&false){}S={ds:null,rows:[],res:[],alerts:[],fb:[],runs:[],reports:[]};window._err=null;save();go("upload")}
+
+/* ---------- detection ---------- */
+function detect(rs){
+  const by={};rs.forEach(r=>(by[r.zone]=by[r.zone]||[]).push(r));const out=[];
+  for(const z in by){
+    const a=by[z].slice().sort((x,y)=>x.t-y.t),hb={};a.forEach(r=>(hb[r.h]=hb[r.h]||[]).push(r.flow));
+    const all=a.map(r=>r.flow);let prev=null,run=0;
+    a.forEach(r=>{
+      const hv=hb[r.h]&&hb[r.h].length>=5,v=hv?hb[r.h]:all,m=med(v);
+      const d=Math.max(med(v.map(x=>Math.abs(x-m))),0.05*m,0.1);
+      const zs=0.6745*(r.flow-m)/d,flag=Math.abs(zs)>=3.5;run=flag?run+1:0;
+      const jump=prev==null?0:Math.abs(r.flow-prev)/Math.max(m,1);prev=r.flow;
+      const score=Math.min(100,Math.round(Math.abs(zs)/8*100));
+      let st="Normal",ex="Within the usual range for "+z+" at "+r.h+":00 (expected "+f1(m)+" L/min).",ac="No action needed.";
+      if(flag){
+        const dir=zs>0?"above":"below";
+        st=run>=3?"Sustained unusual":(jump>1.5&&run==1?"Sudden change":"Unusual");
+        ex="Flow of "+f1(r.flow)+" L/min is "+f1(Math.abs(r.flow-m))+" L/min "+dir+" the expected "+f1(m)+" L/min for "+z+" around "+r.h+":00 (robust z = "+f1(zs)+", based on "+v.length+" "+(hv?"same-hour":"zone-wide")+" readings).";
+        if(run>=3)ex+=" This has persisted for "+run+" consecutive readings.";
+        if(jump>1.5&&run==1)ex+=" The reading changed abruptly from the previous one.";
+        ac=zs>0?((r.h<6||r.h>22)&&run>=2?"Unusual water usage detected — inspection recommended. Check taps, valves, tanks and visible pipework in this zone during off-hours.":"Unusual water usage detected — inspection recommended. Confirm whether planned activity (cleaning, filling, maintenance) explains it."):"Flow is lower than usual — check for closed valves, meter faults or supply issues.";
+      }
+      out.push({zone:z,t:r.t,flow:r.flow,exp:m,score,st,ex,ac,flag})
+    })
+  }
+  return out.sort((x,y)=>x.t-y.t)
+}
+function makeAlerts(res){
+  const old={};S.alerts.forEach(a=>old[a.id]=a);const al=[];
+  zones().forEach(z=>{let cur=null;res.filter(r=>r.zone==z).forEach(r=>{
+    if(r.flag){if(!cur)cur={r,peak:r,n:0};cur.n++;if(r.score>cur.peak.score)cur.peak=r}
+    else if(cur){al.push(cur);cur=null}});if(cur)al.push(cur)});
+  S.alerts=al.sort((a,b)=>a.r.t-b.r.t).map(e=>{const id="AS-"+e.r.zone.replace("Zone ","").replace(/\W/g,"")+"-"+Math.floor(e.r.t/36e5);
+    return{id,zone:e.r.zone,t:e.r.t,flow:e.peak.flow,exp:e.peak.exp,score:e.peak.score,ex:e.peak.ex+(e.n>1?" Event spans "+e.n+" readings.":""),ac:e.peak.ac,n:e.n,status:old[id]?old[id].status:"New"}})
+}
+function runDetect(){
+  if(!S.rows.length)return;const b=$("#runb");b.disabled=true;b.textContent="Analysing…";$("#prog").style.width="30%";
+  setTimeout(()=>{try{
+    $("#prog").style.width="70%";S.res=detect(S.rows);makeAlerts(S.res);
+    S.runs.unshift({at:Date.now(),n:S.res.length,u:S.res.filter(r=>r.flag).length,al:S.alerts.length,ds:S.ds.name});S.runs=S.runs.slice(0,15);save();window._msg="Detection finished. "+S.res.length+" readings analysed.";
+  }catch(e){window._msg="Detection failed: "+e.message}go("detection")},250)
+}
+
+/* ---------- charts ---------- */
+function line(vals,flags,w,h,col){
+  if(!vals.length)return"";const mx=Math.max(...vals,1),st=w/Math.max(vals.length-1,1);
+  const p=vals.map((v,i)=>(i*st).toFixed(1)+","+(h-v/mx*(h-14)-4).toFixed(1));
+  const dots=flags?vals.map((v,i)=>flags[i]?'<circle cx="'+(i*st)+'" cy="'+(h-v/mx*(h-14)-4)+'" r="3" fill="#ff6b7a"/>':"").join(""):"";
+  return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img"><polyline fill="none" stroke="'+(col||"#2fe6ff")+'" stroke-width="1.6" points="'+p.join(" ")+'"/>'+dots+'<text x="2" y="10">max '+f1(mx)+'</text></svg>'
+}
+function bars(lab,vals,col){
+  const w=Math.max(lab.length*34,300),h=150,mx=Math.max(...vals,1),bw=w/lab.length;
+  return '<div class="tw"><svg viewBox="0 0 '+w+' '+h+'" style="min-width:'+Math.min(w,520)+'px" width="100%" role="img">'+vals.map((v,i)=>{const bh=v/mx*(h-34);return'<g><title>'+esc(lab[i])+": "+f1(v)+'</title><rect x="'+(i*bw+4)+'" y="'+(h-20-bh)+'" width="'+(bw-8)+'" height="'+bh+'" rx="3" fill="'+(col||"#16c3a6")+'"/><text x="'+(i*bw+bw/2)+'" y="'+(h-6)+'" text-anchor="middle">'+esc(lab[i])+'</text></g>'}).join("")+'</svg></div>'
+}
+const group=(fn,val)=>{const m={};S.rows.forEach(r=>{const k=fn(r);m[k]=(m[k]||0)+val(r)});return Object.keys(m).sort((a,b)=>isNaN(a)?(a<b?-1:1):a-b).map(k=>[k,m[k]])};
+const dayKey=r=>new Date(r.t).toISOString().slice(5,10);
+
+/* ---------- pages ---------- */
+const P={};
+P.home=()=>`<section class="hero"><div><h1>Intelligent Water Monitoring. Smarter Leak Detection.</h1><p style="font:600 1.1rem Sora;color:var(--cy)">Detect Early. Explain Clearly. Save Every Drop.</p>
+<p>AquaSentry AI studies how water flows through each zone of a building or campus, learns what is normal for every hour of the day, and flags readings that look out of place, with a plain-language reason for each flag.</p>
+<a class="btn" href="#dashboard">Explore Dashboard</a><a class="btn s" href="#upload">Start Monitoring</a></div>
+<svg class="drop" viewBox="0 0 200 260" role="img" aria-label="Animated water droplet"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff3ff"/><stop offset="1" stop-color="#0a6fb5"/></linearGradient></defs><path d="M100 10C100 10 25 100 25 160a75 75 0 0 0 150 0C175 100 100 10 100 10Z" fill="url(#dg)" opacity=".92"/><path d="M60 150c0 25 15 45 35 52" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/></svg></section>
+<div class="pipe" aria-hidden="true"></div>
+<h2 style="margin-top:26px">What it does</h2><div class="g g4">
+${[["Per-zone baselines","Median and spread of normal flow for each zone and hour of day."],["Explainable flags","Every unusual reading shows observed vs expected flow and why it was flagged."],["Human in the loop","Reviewers mark alerts as possible leak, normal usage or needs inspection."],["Honest by design","Simulated data is labelled. An unusual reading is never called a confirmed leak."]].map(c=>`<div class="card"><h3>${c[0]}</h3><p class="note">${c[1]}</p></div>`).join("")}</div>
+<h2 style="margin-top:26px">How it works</h2><div class="card"><p>1. Upload a CSV of readings (timestamp, zone, flow_rate, consumption). 2. The app validates and cleans it. 3. It builds a robust baseline per zone and hour. 4. It scores each reading and writes an explanation. 5. You review alerts and give feedback.</p>
+<p class="note">Technology: a robust statistical method (median, median absolute deviation, sustained-run and sudden-change rules). No machine-learning model is trained. Everything runs in your browser.</p></div>`;
+
+P.dashboard=()=>{
+  if(!S.rows.length)return EMPTY;const R=S.res,u=R.filter(r=>r.flag).length,tot=S.rows.reduce((a,r)=>a+r.cons,0),zs=zones();
+  const act=S.alerts.filter(a=>a.status=="New"||a.status=="Reviewing").length;
+  const last=zs.map(z=>{const a=S.rows.filter(r=>r.zone==z).sort((x,y)=>x.t-y.t);return a[a.length-1]});
+  const d=group(dayKey,r=>r.cons);
+  return SAMPLE_NOTE()+`<h2>Dashboard</h2><div class="g g4">
+<div class="card kpi"><b>${f1(tot)} L</b><span>Total consumption</span></div>
+<div class="card kpi"><b>${f1(last.reduce((a,r)=>a+(r?r.flow:0),0))} L/min</b><span>Latest combined flow</span></div>
+<div class="card kpi"><b>${zs.length}</b><span>Monitored zones</span></div>
+<div class="card kpi"><b>${R.length?R.length-u:"–"}</b><span>Normal readings</span></div>
+<div class="card kpi"><b>${R.length?u:"–"}</b><span>Unusual readings</span></div>
+<div class="card kpi"><b>${act}</b><span>Active alerts</span></div></div>
+${R.length?"":'<p class="note">Detection has not been run on this dataset yet. <a href="#detection">Run AI detection</a>.</p>'}
+<div class="g g2" style="margin-top:14px"><div class="card"><h3>Daily consumption (L)</h3>${bars(d.map(x=>x[0]),d.map(x=>x[1]))}</div>
+<div class="card"><h3>Zones</h3>${zs.map(z=>{const a=S.rows.filter(r=>r.zone==z).sort((x,y)=>x.t-y.t),rr=R.filter(r=>r.zone==z).slice(-1)[0],bad=rr&&rr.flag;
+return`<div style="margin-bottom:10px"><b>${z}</b> <span class="pill ${!rr?"nd":bad?"un":"ok"}">${!rr?"Not analysed":bad?rr.st:"Normal"}</span> <span class="note">${f1(a[a.length-1].flow)} L/min</span>${line(a.slice(-48).map(r=>r.flow),null,300,40)}</div>`}).join("")}</div></div>
+<div class="card" style="margin-top:14px"><h3>Recent activity</h3>${S.runs.slice(0,3).map(r=>`<p class="note">${ts(r.at)} · detection on “${esc(r.ds)}”: ${r.u} unusual of ${r.n}, ${r.al} alert event(s)</p>`).join("")||'<p class="note">No detection runs yet.</p>'}<p class="note">Dataset “${esc(S.ds.name)}” · ${S.ds.n} valid readings</p></div>`};
+
+P.monitoring=()=>{
+  if(!S.rows.length)return EMPTY;
+  return SAMPLE_NOTE()+`<h2>Water monitoring</h2><p class="note">Red dots are unusual readings. Zones with no readings or not yet analysed show as not analysed.</p><div class="g g2">`+zones().map(z=>{
+    const a=S.rows.filter(r=>r.zone==z).sort((x,y)=>x.t-y.t),rs=S.res.filter(r=>r.zone==z);
+    const rec=(rs.length?rs:a.map(r=>({...r,flag:false,st:"Not analysed"}))).slice(-8).reverse();
+    return`<div class="card"><h3>${z}</h3>${line(a.map(r=>r.flow),rs.length?rs.map(r=>r.flag):null,320,90)}<p class="note">Flow rate (L/min) across all ${a.length} readings · total ${f1(a.reduce((s,r)=>s+r.cons,0))} L</p>
+<div class="tw"><table><tr><th>Time</th><th>Flow</th><th>Status</th></tr>${rec.map(r=>`<tr><td>${ts(r.t)}</td><td>${f1(r.flow)}</td><td><span class="pill ${r.st=="Not analysed"?"nd":r.flag?"un":"ok"}">${r.st}</span></td></tr>`).join("")}</table></div></div>`}).join("")+"</div>"};
+
+P.upload=()=>{
+  const e=window._err;
+  return`<h2>Upload dataset</h2><div class="g g2"><div class="card"><h3>Upload a CSV file</h3><p class="note">Required columns: timestamp, zone, flow_rate, consumption. Invalid rows are rejected and listed.</p>
+<input type="file" accept=".csv,text/csv" onchange="onFile(event)" aria-label="Choose CSV file">
+<p class="note">Or paste CSV text:</p><textarea id="paste" placeholder="timestamp,zone,flow_rate,consumption"></textarea><button class="btn" onclick="loadPaste()">Validate and load pasted CSV</button><button class="btn s" onclick="load(sampleRows(),'Simulated sample (14 days, 4 zones)',true)">Load simulated sample</button></div>
+<div class="card"><h3>Current dataset</h3>${S.ds?`<p><b>${esc(S.ds.name)}</b> ${S.ds.sim?'<span class="pill nd">Simulated</span>':""}<br>${S.ds.n} valid readings · ${zones().length} zones · loaded ${ts(S.ds.at)}</p>
+<div class="tw"><table><tr><th>Time</th><th>Zone</th><th>Flow</th><th>Consumption</th></tr>${S.rows.slice(0,8).map(r=>`<tr><td>${ts(r.t)}</td><td>${r.zone}</td><td>${f1(r.flow)}</td><td>${f1(r.cons)}</td></tr>`).join("")}</table></div><button class="btn s" onclick="removeData()">Remove dataset</button><p class="note">Loading a new file replaces this dataset. Data stays in this browser.</p>`:'<p class="note">Nothing loaded.</p>'}</div></div>
+${e&&e.length?`<div class="card" style="margin-top:14px;border-color:var(--rd)"><h3>Validation messages</h3>${e.map(x=>"<div>"+esc(x)+"</div>").join("")}</div>`:""}
+<div class="card" style="margin-top:14px"><h3>Sample CSV</h3><p class="note">Select and copy this text into a .csv file, or paste it above. (Direct downloads are not available on published pages.)</p><textarea readonly>timestamp,zone,flow_rate,consumption
+2026-11-01T00:00:00,Zone A,2.1,126
+2026-11-01T01:00:00,Zone A,1.9,114
+2026-11-01T00:00:00,Zone B,2.4,144</textarea></div>`};
+
+P.detection=()=>{
+  if(!S.rows.length)return EMPTY;const R=S.res,u=R.filter(r=>r.flag),m=window._msg;window._msg=null;
+  const worst=u.slice().sort((a,b)=>b.score-a.score).slice(0,5);
+  return SAMPLE_NOTE()+`<h2>AI detection</h2><div class="g g2"><div class="card"><h3>Engine</h3><p><span class="pill ok">Ready</span> Robust statistical detector (median + MAD per zone and hour, sustained-run and sudden-change rules).</p><p class="note">Dataset: ${esc(S.ds.name)} · ${S.rows.length} readings</p>
+<div class="bar"><i id="prog" style="width:${R.length?100:0}%"></i></div><br><button class="btn" id="runb" onclick="runDetect()">Run AI Detection</button>${m?`<p role="status" class="${/failed/.test(m)?"":"note"}" style="color:${/failed/.test(m)?"var(--rd)":"var(--te)"}">${m}</p>`:""}</div>
+<div class="card kpi"><b>${R.length||"–"}</b><span>Readings analysed</span><br><b style="color:var(--te)">${R.length?R.length-u.length:"–"}</b><span>Normal</span><br><b style="color:var(--rd)">${R.length?u.length:"–"}</b><span>Unusual (possible anomalies, not confirmed leaks)</span></div></div>
+${R.length?`<div class="card" style="margin-top:14px"><h3>Zone results</h3><div class="tw"><table><tr><th>Zone</th><th>Analysed</th><th>Unusual</th><th>Peak score</th></tr>${zones().map(z=>{const a=R.filter(r=>r.zone==z),b=a.filter(r=>r.flag);return`<tr><td>${z}</td><td>${a.length}</td><td>${b.length}</td><td style="min-width:140px"><div class="bar"><i style="width:${Math.max(0,...b.map(r=>r.score))}%"></i></div></td></tr>`}).join("")}</table></div></div>
+<div class="card" style="margin-top:14px"><h3>Highest-scoring readings</h3>${worst.map(r=>`<p><b>${r.zone}</b> · ${ts(r.t)} · score ${r.score}/100 · <span class="pill un">${r.st}</span><br><span class="note">${r.ex}</span><br>${r.ac}</p>`).join("")||'<p class="note">No unusual readings found.</p>'}<p class="note">Scores indicate how far a reading sits from its baseline. They are not probabilities and carry uncertainty.</p></div>`:""}
+<div class="card" style="margin-top:14px"><h3>Detection history</h3>${S.runs.map(r=>`<p class="note">${ts(r.at)} · ${esc(r.ds)} · ${r.u}/${r.n} unusual · ${r.al} alert event(s)</p>`).join("")||'<p class="note">No runs yet.</p>'}</div>`};
+
+const ARCH=[["Flow meter / CSV input","Readings enter as a CSV file. No physical sensor is connected in this prototype."],["Data collection layer","Reads the file in your browser and maps the four required columns."],["Validation & cleaning","Rejects bad timestamps, missing zones and negative or non-numeric values."],["Anomaly detection engine","Builds per-zone, per-hour baselines with median and MAD and scores each reading."],["Explanation engine","Turns each score into a sentence with observed vs expected flow and a suggested check."],["Storage","Results, alerts and feedback are saved in this browser’s local storage."],["Monitoring dashboard","Charts and counts computed from the stored readings and results."],["Facility user","Reviews alerts, inspects on site and gives feedback. A person makes the decision."]];
+const PIPE=[["Data input","Upload a CSV.","timestamp, zone, flow_rate, consumption","Parsed rows plus list of rejected rows","Header check, per-row parsing"],["Data cleaning","Remove unusable rows.","Parsed rows","Valid readings only","Timestamp, number and range checks; zone names normalised"],["Baseline learning","Learn normal flow.","Valid readings grouped by zone and hour","Median and spread for each zone-hour","Median and median absolute deviation (zone-wide fallback when fewer than 5 samples)"],["Anomaly detection","Compare readings with baseline.","Readings and baselines","Score 0 to 100 and status","Robust z-score ≥ 3.5, runs of 3+ readings, sudden jumps"],["Explanation generation","Describe each flag.","Score, baseline, run length","Plain sentence and suggested inspection","Template filled with real numbers"],["Human verification","A person decides.","Alerts","Status and feedback","Statuses: New, Reviewing, Resolved, Not a Leak. No automatic shut-off."]];
+function flowUI(items,vert){return`<div class="${vert?"col":"fl"}" id="fl">${items.map((x,i)=>(i&&vert?'<div class="link"></div>':"")+`<button class="node" onclick="pick(${vert?1:0},${i})" id="n${i}">${x[0]}</button>`).join("")}</div><div class="card" id="det" style="margin-top:14px"><p class="note">Select a stage for details.</p></div>`}
+function pick(v,i){document.querySelectorAll(".node").forEach(n=>n.classList.remove("on"));$("#n"+i).classList.add("on");const x=(v?ARCH:PIPE)[i];
+  $("#det").innerHTML=v?`<h3>${x[0]}</h3><p>${x[1]}</p>`:`<h3>${x[0]}</h3><p>${x[1]}</p><p><b>Input:</b> ${x[2]}<br><b>Processing:</b> ${x[4]}<br><b>Output:</b> ${x[3]}</p>`}
+P.architecture=()=>`<h2>System architecture</h2><p class="note">Select a module. Dashes show the direction of data flow.</p>${flowUI(ARCH,1)}`;
+P.pipeline=()=>`<h2>AI decision pipeline</h2><div class="pipe" aria-hidden="true" style="margin-bottom:14px"></div>${flowUI(PIPE,0)}`;
+
+const ST=["New","Reviewing","Resolved","Not a Leak"],FB=["Possible leak","Normal usage","Needs further inspection"];
+window._f={z:"",s:"",d:""};
+P.alerts=()=>{
+  if(!S.alerts.length)return S.rows.length?'<div class="card"><h3>No alerts</h3><p class="note">Run AI detection to generate alerts from unusual readings.</p><a class="btn" href="#detection">Run detection</a></div>':EMPTY;
+  const f=window._f,L=S.alerts.filter(a=>(!f.z||a.zone==f.z)&&(!f.s||a.status==f.s)&&(!f.d||ts(a.t).slice(0,10)==f.d));
+  const sel=(k,o,l)=>`<select onchange="_f.${k}=this.value;go('alerts')" aria-label="${l}"><option value="">${l}</option>${o.map(x=>`<option ${f[k]==x?"selected":""}>${x}</option>`).join("")}</select> `;
+  return SAMPLE_NOTE()+`<h2>Alerts centre</h2><p class="note">Each alert is a possible anomaly. It is not proof of a leak.</p><div>${sel("z",zones(),"All zones")}${sel("s",ST,"All statuses")}<input type="date" value="${f.d}" onchange="_f.d=this.value;go('alerts')" aria-label="Date"></div><p class="note">${L.length} of ${S.alerts.length} shown</p>`+
+  L.slice(0,60).map(a=>{const h=S.fb.filter(x=>x.id==a.id);return`<div class="card" style="margin-top:10px"><b>${a.id}</b> · ${a.zone} · ${ts(a.t)} <span class="pill un">score ${a.score}</span><p>Observed ${f1(a.flow)} L/min vs expected ${f1(a.exp)} L/min.</p><p class="note">${a.ex}</p><p>${a.ac}</p>
+Status: <select onchange="setSt('${a.id}',this.value)" aria-label="Status">${ST.map(s=>`<option ${a.status==s?"selected":""}>${s}</option>`).join("")}</select>
+Feedback: <select onchange="setFb('${a.id}',this.value)" aria-label="Feedback"><option value="">Give feedback…</option>${FB.map(s=>`<option>${s}</option>`).join("")}</select>
+${h.map(x=>`<p class="note">${ts(x.at)} · reviewer feedback: ${x.v}</p>`).join("")}</div>`}).join("")};
+function setSt(id,v){S.alerts.find(a=>a.id==id).status=v;save();go("alerts")}
+function setFb(id,v){if(!v)return;S.fb.push({id,v,at:Date.now()});save();go("alerts")}
+
+P.analytics=()=>{
+  if(!S.rows.length)return EMPTY;const h=group(r=>r.h,r=>r.cons),zc=group(r=>r.zone,r=>r.cons),m=group(r=>new Date(r.t).toISOString().slice(0,7),r=>r.cons);
+  const wk=group(r=>{const d=new Date(r.t);return"W"+Math.ceil((d-new Date(Date.UTC(d.getUTCFullYear(),0,1)))/6048e5)},r=>r.cons);
+  const un=S.res.filter(r=>r.flag).length,hu=group(r=>r.h,r=>0);
+  return SAMPLE_NOTE()+`<h2>Analytics</h2><div class="g g2"><div class="card"><h3>Daily consumption (L)</h3>${bars(group(dayKey,r=>r.cons).map(x=>x[0]),group(dayKey,r=>r.cons).map(x=>x[1]))}</div>
+<div class="card"><h3>Weekly consumption (L)</h3>${bars(wk.map(x=>x[0]),wk.map(x=>x[1]),"#2fe6ff")}</div>
+<div class="card"><h3>Monthly consumption (L)</h3>${bars(m.map(x=>x[0]),m.map(x=>x[1]))}</div>
+<div class="card"><h3>Zone comparison (L)</h3>${bars(zc.map(x=>x[0].replace("Zone ","")),zc.map(x=>x[1]),"#2fe6ff")}</div>
+<div class="card"><h3>Hourly usage pattern (L)</h3>${bars(h.map(x=>x[0]),h.map(x=>x[1]))}</div>
+<div class="card"><h3>Normal vs unusual</h3>${S.res.length?bars(["Normal","Unusual"],[S.res.length-un,un],"#ff6b7a"):'<p class="note">Run detection to see this chart.</p>'}<h3 style="margin-top:14px">Detection history</h3>${S.runs.map(r=>`<p class="note">${ts(r.at)} · ${r.u}/${r.n} unusual</p>`).join("")||'<p class="note">No runs yet.</p>'}</div></div>`};
+
+function csvOf(rows,head){return [head.join(",")].concat(rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(","))).join("\n")}
+P.reports=()=>{
+  if(!S.rows.length)return EMPTY;const R=S.res;
+  const rc=csvOf(R.filter(r=>r.flag).map(r=>[r.zone,ts(r.t),r.flow,f1(r.exp),r.score,r.st,r.ex,r.ac]),["zone","timestamp","observed_flow","expected_baseline","anomaly_score","status","explanation","suggested_action"]);
+  const ac=csvOf(S.alerts.map(a=>[a.id,a.zone,ts(a.t),a.flow,f1(a.exp),a.score,a.status,(S.fb.filter(x=>x.id==a.id).map(x=>x.v).join("; "))]),["alert_id","zone","timestamp","observed_flow","expected_baseline","score","status","feedback"]);
+  return SAMPLE_NOTE()+`<h2>Report</h2><div class="card"><h3>Dataset summary</h3><p>${esc(S.ds.name)} · ${S.rows.length} readings · ${ts(Math.min(...S.rows.map(r=>r.t)))} to ${ts(Math.max(...S.rows.map(r=>r.t)))}<br>Analysed: ${R.length} · Unusual: ${R.filter(r=>r.flag).length} · Alerts: ${S.alerts.length}</p>
+<div class="tw"><table><tr><th>Zone</th><th>Readings</th><th>Consumption (L)</th><th>Avg flow</th><th>Unusual</th></tr>${zones().map(z=>{const a=S.rows.filter(r=>r.zone==z);return`<tr><td>${z}</td><td>${a.length}</td><td>${f1(a.reduce((s,r)=>s+r.cons,0))}</td><td>${f1(a.reduce((s,r)=>s+r.flow,0)/a.length)}</td><td>${R.filter(r=>r.zone==z&&r.flag).length}</td></tr>`}).join("")}</table></div></div>
+<div class="card" style="margin-top:14px"><h3>Alert explanations</h3>${S.alerts.slice(0,15).map(a=>`<p><b>${a.id}</b> (${a.status}) <span class="note">${a.ex}</span></p>`).join("")||'<p class="note">No alerts. Run detection first.</p>'}</div>
+<div class="card" style="margin-top:14px"><h3>Export data (CSV)</h3><p class="note">Copy the text below into a .csv file. PDF: use the Export → PDF option on this page’s artifact menu.</p><b>Detection results (unusual readings)</b><textarea readonly id="x1">${esc(rc)}</textarea><button class="btn s" onclick="cp('x1')">Copy</button><br><b>Alert history with feedback</b><textarea readonly id="x2">${esc(ac)}</textarea><button class="btn s" onclick="cp('x2')">Copy</button></div>`};
+function cp(id){const t=$("#"+id);t.select();try{navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand("copy")}catch(_){}}}
+
+P.about=()=>`<h2>About AquaSentry AI</h2><div class="card"><p><b>AI-Powered Water Leakage Detection & Intelligent Monitoring System</b><br>Detect Early. Explain Clearly. Save Every Drop.</p>
+<p>AquaSentry AI is an intelligent water monitoring concept that analyses water flow patterns, identifies unusual usage and provides explainable alerts to support early inspection and responsible water management.</p>
+<p class="note">Technologies: statistical anomaly detection (median and MAD), CSV data processing, browser storage, interactive visualisation, web development.</p></div>
+<div class="card" style="margin-top:14px"><h3>Responsible AI and honest limits</h3><p>An unusual reading is a possible anomaly, not proof of a leak. A person must inspect. The system never shuts water off automatically. Scores are distances from a baseline and carry uncertainty; no accuracy claim is made. Simulated data is always labelled.</p>
+<p>Not implemented: physical sensors or live feeds, accounts and server database (data lives in each visitor’s browser only), 3D rendering, direct file downloads, an Isolation Forest or any trained model.</p></div>
+<div class="card" style="margin-top:14px"><h3>Settings</h3><p class="note">Detection threshold is fixed at robust z ≥ 3.5.</p><button class="btn s" onclick="removeData()">Clear all stored data in this browser</button></div>`;
+
+/* ---------- router ---------- */
+function go(p){if(location.hash!="#"+p)location.hash=p;else render()}
+function render(){
+  const p=(location.hash||"#home").slice(1),pg=P[p]?p:"home";
+  $("#nav").innerHTML="<b>💧 AquaSentry AI</b>"+PAGES.map(x=>`<a href="#${x[0]}" class="${x[0]==pg?"on":""}">${x[1]}</a>`).join("");
+  try{$("#app").innerHTML=P[pg]()}catch(e){$("#app").innerHTML='<div class="card"><h3>Something went wrong</h3><p class="note">'+esc(e.message)+'</p><button class="btn" onclick="removeData()">Reset stored data</button></div>'}
+  window.scrollTo(0,0)
+}
+window.addEventListener("hashchange",render);render();
+</script></body></html>
